@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "title": "Login Error",
+        "priority": "High",
+        "status": "Open"
+    },
+    {
+        "id": 1,
+        "title": "Duplicate Issue",
+        "priority": "Medium",
+        "status": "Open"
+    },
+    {
+        "id": 3,
+        "title": "",
+        "priority": "Low",
+        "status": "Closed"
+    },
+    {
+        "id": 4,
+        "title": "Database Error",
+        "priority": "Very High",
+        "status": "Open"
+    },
+    {
+        "id": 5,
+        "title": "Network Error",
+        "priority": "Medium",
+        "status": "Unknown"
+    },
+    {
+        "id": 6,
+        "priority": "Low",
+        "status": "Open"
+    }
+]

@@ -1,0 +1,50 @@
+# DevInsight AI Lite - Week 01
+
+## Student Information
+
+- Student Name: Oun Alietan
+- GitHub Username: ounalietan
+
+## Project Description
+
+I developed a Python utility that reads software issue records
+from JSON files, validates the data, searches for issues,
+sorts them by priority, and displays summary statistics.
+
+## Requirements
+
+- Python 3.13.15
+- No external libraries are required.
+
+## How to Run
+
+1. Download or clone the repository.
+2. Open the project folder.
+3. Run the following command in the terminal:
+
+```bash
+python Week-01/src/main.py
+```
+
+4. Select a data file:
+   - 1: Valid Data
+   - 2: Invalid Data
+
+5. Select an operation from the main menu.
+
+## Time Complexity (Big O)
+
+### Search Operation - O(n)
+
+The search function uses a linear search algorithm to find
+issues that contain a specific keyword in their titles.
+
+It checks each issue once. Assuming a bounded title and
+keyword length, the time complexity is O(n), where n is
+the number of issues.
+
+## Week 01 Files
+
+- [Source Code](Week-01/src/)
+- [Sample Data](Week-01/sample-data/)
+- [Test Results](Week-01/docs/test_results.txt)

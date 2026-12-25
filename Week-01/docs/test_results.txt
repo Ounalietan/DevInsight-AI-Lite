@@ -1,0 +1,57 @@
+DevInsight AI Lite - Week 01
+Testing Results
+=============================
+
+Test 1: Valid Data
+Input: issues.json
+
+Total Issues: 5
+Open Issues: 3
+Closed Issues: 2
+High Priority Issues: 2
+
+Result: Passed
+
+
+Test 2: Search
+Search Keyword: error
+
+Expected Results:
+- Login Error
+- Database Connection Error
+
+Result: Passed
+
+
+Test 3: Sorting by Priority
+
+Expected Order:
+High, High, Medium, Medium, Low
+
+Actual Order:
+High, High, Medium, Medium, Low
+
+Result: Passed
+
+
+Test 4: Invalid Data
+Input: invalid_issues.json
+
+Total Records: 6
+Accepted Records: 1
+Rejected Records: 5
+
+Total Issues: 1
+Open Issues: 1
+Closed Issues: 0
+High Priority Issues: 1
+
+Result: Passed
+
+
+Test 5: Search for a Missing Keyword
+Search Keyword: 2
+
+Output: No issues found.
+
+Result: Passed
