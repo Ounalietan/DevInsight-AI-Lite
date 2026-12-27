@@ -79,3 +79,49 @@ For example, if a user enters "abc" as an issue title:
 3. The title is rejected because it contains fewer than five characters.
 4. The system displays a validation error and preserves the entered data.
 5. No invalid issue is saved in the database.
+## Use Case Diagram
+
+```mermaid
+flowchart LR
+    Member[Member]
+    Admin[Administrator]
+    Client[API Client]
+
+    subgraph System["DevInsight AI Lite"]
+        UC1([Register and Login])
+        UC2([Report Issue])
+        UC3([Edit Issue])
+        UC4([Update Issue Status])
+        UC5([Filter Issues])
+        UC6([Search Issues])
+        UC7([Add Comments])
+        UC8([Manage Projects and Delete Issues])
+        UC9([View Dashboard])
+        UC10([Get Category Suggestions])
+        UC11([Find Similar Issues])
+        UC12([Manage Duplicates])
+        UC13([Access REST API])
+    end
+
+    Member --- UC1
+    Member --- UC2
+    Member --- UC3
+    Member --- UC4
+    Member --- UC5
+    Member --- UC6
+    Member --- UC7
+    Member --- UC9
+    Member --- UC10
+    Member --- UC11
+    Member --- UC12
+
+    Admin --- UC1
+    Admin --- UC8
+    Admin --- UC9
+
+    Client --- UC13
+```
+
+Administrators also have all member permissions.
+API clients can access system features according to
+their authorization level.
