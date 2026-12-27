@@ -67,3 +67,15 @@ the application to run without a dedicated GPU.
 | Server-rendered pages with JavaScript | Reduces frontend complexity | Less interactive than a full single-page application |
 | TF-IDF and Logistic Regression | Fast CPU training and easy interpretation | Limited understanding of semantic meaning |
 | Signed token in an HttpOnly cookie | Supports authentication for pages and API | Logout cannot invalidate other copies of the token automatically |
+## Input Validation Workflow
+
+When a user submits an issue, the system validates
+the input before storing it in the database.
+
+For example, if a user enters "abc" as an issue title:
+
+1. The browser sends the submitted data to FastAPI.
+2. The Pydantic schema validates the title length.
+3. The title is rejected because it contains fewer than five characters.
+4. The system displays a validation error and preserves the entered data.
+5. No invalid issue is saved in the database.
