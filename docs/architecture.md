@@ -66,7 +66,9 @@ the application to run without a dedicated GPU.
 | Single FastAPI service | Simple development and deployment | All components scale together |
 | Server-rendered pages with JavaScript | Reduces frontend complexity | Less interactive than a full single-page application |
 | TF-IDF and Logistic Regression | Fast CPU training and easy interpretation | Limited understanding of semantic meaning |
-| Signed token in an HttpOnly cookie | Supports authentication for pages and API | Logout cannot invalidate other copies of the token automatically |
+| Signed token in an HttpOnly cookie | Supports authentication for pages and API | Logout cannot invalidate other copies of the token automatically 
+| Nullable assignee | Allows issues to be reported before assignment | Some issues may remain unassigned |
+| Separate predicted category | Allows comparison between model predictions and user decisions | Requires additional storage ||
 ## Input Validation Workflow
 
 When a user submits an issue, the system validates
