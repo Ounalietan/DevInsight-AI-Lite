@@ -70,7 +70,10 @@
     <div class="table-responsive">
       <table class="table table-sm align-middle mb-0">
         <thead><tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Project</th><th scope="col">Priority</th><th scope="col">Status</th></tr></thead>
-        <tbody id="urgent-issues"></tbody>
+        <tbody id="urgent-issues"
+       data-priority-labels='{{ PRIORITY_LABELS | tojson }}'
+       data-status-labels='{{ STATUS_LABELS | tojson }}'>
+</tbody>
       </table>
     </div>
   </div>

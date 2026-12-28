@@ -15,3 +15,4 @@
 {% macro field_error(errors, name) %}
 {% if errors.get(name) %}<div class="invalid-feedback d-block">{{ errors[name] }}</div>{% endif %}
 {% endmacro %}
+{% macro comment_count(count) %} {% if count == 0 %} No comments {% elif count == 1 %} 1 comment {% else %} {{ count }} comments {% endif %} {% endmacro %}

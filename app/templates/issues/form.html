@@ -3,6 +3,17 @@
 {% block title %}{{ 'Edit issue' if issue else 'New issue' }} | DevInsight AI Lite{% endblock %}
 
 {% block content %}
+{% if errors.get('project_id') %}
+  {% set errors = dict(errors, project_id='Please choose a project.') %}
+{% endif %}
+
+{% if errors.get('reporter_id') %}
+  {% set errors = dict(errors, reporter_id='Please select the person reporting this issue.') %}
+{% endif %}
+
+{% if errors.get('category') %}
+  {% set errors = dict(errors, category='Please choose an issue category.') %}
+{% endif %}
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb small">
     <li class="breadcrumb-item"><a href="/issues">Issues</a></li>

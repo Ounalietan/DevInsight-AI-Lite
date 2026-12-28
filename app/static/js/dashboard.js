@@ -31,6 +31,8 @@ function renderBars(containerId, counts) {
 
 function renderUrgent(issues) {
   const tbody = document.getElementById("urgent-issues");
+    const priorityLabels = JSON.parse(tbody.dataset.priorityLabels);
+  const statusLabels = JSON.parse(tbody.dataset.statusLabels);
   tbody.replaceChildren();
 
   if (issues.length === 0) {
@@ -48,9 +50,15 @@ function renderUrgent(issues) {
     link.href = `/issues/${issue.id}`;
     const titleCell = createElement("td");
     titleCell.append(link);
+    const priority = createElement("span", {
+      className: `badge badge-priority-${issue.priority}`,
+      text: priorityLabels[issue.priority]
+    });
 
-    const priority = createElement("span", { className: `badge badge-priority-${issue.priority}`, text: issue.priority });
-    const status = createElement("span", { className: `badge badge-status-${issue.status}`, text: issue.status.replace("_", " ") });
+    const status = createElement("span", {
+      className: `badge badge-status-${issue.status}`,
+      text: statusLabels[issue.status]
+    });
     const priorityCell = createElement("td");
     priorityCell.append(priority);
     const statusCell = createElement("td");

@@ -1,6 +1,6 @@
 
 {% extends "base.html" %}
-{% from "_badges.html" import status_badge, priority_badge, category_badge %}
+{% from "_badges.html" import status_badge, priority_badge, category_badge, comment_count %}
 {% block title %}Issues | DevInsight AI Lite{% endblock %}
 
 {% block content %}
@@ -11,7 +11,7 @@
 
 <form class="card card-body mb-3" method="get" action="/issues">
   <div class="row g-2 align-items-end">
-    <div class="col-12 col-lg-3">
+   <div class="col-12 col-lg-2"></div>
       <label class="form-label small" for="q">Search</label>
       <input class="form-control form-control-sm" id="q" name="q" type="search"
              value="{{ filters.q or '' }}" placeholder="Words in title or description">
@@ -63,6 +63,9 @@
     <div class="col-6 col-lg-1">
       <button class="btn btn-sm btn-outline-primary w-100" type="submit">Apply</button>
     </div>
+        <div class="col-6 col-lg-1">
+      <a class="btn btn-sm btn-outline-secondary w-100" href="/issues">Clear</a>
+    </div>
   </div>
 </form>
 
@@ -74,6 +77,7 @@
           <th scope="col">ID</th><th scope="col">Title</th><th scope="col">Project</th>
           <th scope="col">Category</th><th scope="col">Priority</th><th scope="col">Status</th>
           <th scope="col">Assignee</th><th scope="col">Updated</th>
+          <th scope="col">Comments</th>
         </tr>
       </thead>
       <tbody>
@@ -87,9 +91,10 @@
           <td>{{ status_badge(issue.status) }}</td>
           <td>{{ issue.assignee.full_name if issue.assignee else 'Unassigned' }}</td>
           <td class="small text-body-secondary">{{ issue.updated_at | datetime }}</td>
+          <td>{{ comment_count(issue.comments | length) }}</td>
         </tr>
         {% else %}
-        <tr><td colspan="8" class="text-center text-body-secondary py-4">No issues match these filters.</td></tr>
+        <tr><td colspan="9" class="text-center text-body-secondary py-4">No issues match these filters.</td></tr>
         {% endfor %}
       </tbody>
     </table>

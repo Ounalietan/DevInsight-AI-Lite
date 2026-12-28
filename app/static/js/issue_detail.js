@@ -19,7 +19,7 @@ statusActions.addEventListener("click", async (event) => {
       method: "PATCH",
       body: { status: button.dataset.status },
     });
-    window.location.reload();
+    window.location.replace(window.location.pathname);
   } catch (error) {
     statusError.textContent = error.message;
     button.disabled = false;
