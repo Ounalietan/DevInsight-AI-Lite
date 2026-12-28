@@ -308,19 +308,113 @@ returned the following statistics.
 | Closed | 8 |
 ## Week 04 - Web Interface
 
-### Slice A - Application Frame
+During this week, I developed a web interface for DevInsight AI Lite using FastAPI, Jinja2, Bootstrap and JavaScript.
 
-- Configured Jinja2 templates.
-- Integrated Bootstrap and static files.
-- Added browser page routes.
-- Implemented HTML and JSON error handling.
+### Technologies
 
-### Running the Web Application
+- Python 3.13.15
+- FastAPI
+- SQLAlchemy
+- SQLite
+- Jinja2
+- Bootstrap 5
+- HTML, CSS and JavaScript
+- Fetch API
+
+### Implemented Features
+
+- Responsive dashboard with live statistics.
+- Dynamic project filtering without page reload.
+- Issue searching, filtering, sorting and pagination.
+- Issue creation, editing and deletion.
+- Status transitions and comments.
+- Project creation and duplicate key validation.
+- Client-side and server-side form validation.
+- Custom HTML error pages.
+- Keyboard navigation and responsive design.
+
+### Development Slices
+
+| Slice | Description | Pull Request |
+|---|---|---|
+| A | Application frame and shared templates | [#39](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/39) |
+| B | Dashboard and live statistics | [#41](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/41) |
+| C | Issue list and detail pages | [#43](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/43) |
+| D | Issue forms and project management | [#45](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/45) |
+
+### Running the Application
+
+Clone the repository and open the project directory.
+
+Create a virtual environment:
+
+```powershell
+py -3.13 -m venv .venv
+```
+
+Install dependencies:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Initialize the demonstration database:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.seed_demo
+```
+
+Start the application:
+
+```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8001
 ```
 
-- Web interface: http://127.0.0.1:8001/
-- API documentation: http://127.0.0.1:8001/docs
+### Application Pages
+
+| Page | URL |
+|---|---|
+| Dashboard | http://127.0.0.1:8001/ |
+| Issues | http://127.0.0.1:8001/issues |
+| Create Issue | http://127.0.0.1:8001/issues/new |
+| Issue Details | http://127.0.0.1:8001/issues/1 |
+| Edit Issue | http://127.0.0.1:8001/issues/1/edit |
+| Projects | http://127.0.0.1:8001/projects |
+| API Documentation | http://127.0.0.1:8001/docs |
+
+### Testing Results
+
+| Test | Result |
+|---|---|
+| Dashboard statistics | Passed |
+| Dynamic project filtering | Passed |
+| Issue search and filtering | Passed |
+| Issue creation | Passed |
+| Issue editing | Passed |
+| Issue deletion | Passed |
+| Status transitions | Passed |
+| Comment persistence | Passed |
+| Form validation | Passed |
+| Duplicate project rejection | Passed |
+| Custom 404 page | Passed |
+| Mobile dashboard at 390px | Passed |
+
+### Clean Clone Test
+
+I tested the application using a fresh clone and a separate virtual environment.
+
+- Successfully installed all dependencies.
+- Initialized 4 users, 3 projects and 60 issues.
+- Verified all 14 template and static files.
+- Verified all seven application pages returned HTTP 200.
+- Created issue 61 and verified the HTTP 303 redirect.
+- Confirmed 61 total issues and 40 active issues.
+- Verified a clean Git working tree.
+
+### Project Documentation
+
+- [Individual Portfolio](docs/portfolio/Oun-Alietan.md)
+- [Software Requirements Specification](docs/SRS.md)
+- [System Architecture](docs/architecture.md)
+- [Entity Relationship Diagram](docs/erd.md)
+- [Product Backlog](docs/backlog.md)
