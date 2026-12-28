@@ -98,3 +98,211 @@ Expected responses:
 - 404 Not Found for the invalid endpoint.
 
 Press Ctrl+C to stop the local server.
+
+
+## Week 03 - Database and Backend Development
+
+This week, I implemented the backend of DevInsight AI Lite
+using FastAPI, SQLAlchemy, Pydantic and SQLite.
+
+### Implemented Features
+
+- Four relational database tables.
+- Database constraints, relationships and indexes.
+- Request and response validation.
+- Issue creation, retrieval, editing and deletion.
+- Filtering, searching, sorting and pagination.
+- Issue status transitions and comments.
+- Dashboard statistics.
+- 14 REST API operations.
+
+### Technologies
+
+- Python
+- FastAPI
+- SQLAlchemy
+- Pydantic
+- SQLite
+- Uvicorn
+
+### Installation and Setup
+
+Run the following commands from the project root
+using Windows PowerShell.
+
+#### 1. Create a virtual environment
+
+```powershell
+python -m venv .venv
+```
+
+#### 2. Install dependencies
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+#### 3. Initialize the database
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.seed_demo
+```
+
+The initial demonstration data includes:
+
+- 4 users
+- 3 projects
+- 60 issues
+
+#### 4. Start the API server
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8001
+```
+
+#### 5. Open Swagger UI
+
+Open the following address in a browser:
+
+http://127.0.0.1:8001/docs
+
+To stop the server, press Ctrl + C.
+
+### Database Structure
+
+| Table | Purpose |
+|---|---|
+| users | Store user information and roles |
+| projects | Store project information |
+| issues | Track reported problems and their status |
+| comments | Store discussions related to issues |
+
+### Project Structure
+
+| File | Responsibility |
+|---|---|
+| app/main.py | Application startup and error handling |
+| app/database.py | Database connection and sessions |
+| app/models.py | Database tables and relationships |
+| app/schemas.py | Data validation and response models |
+| app/errors.py | Application exceptions |
+| app/deps.py | Shared API dependencies |
+| app/services/issues.py | Issue business logic |
+| app/routers/issues.py | Issue API endpoints |
+| scripts/seed_demo.py | Database initialization |
+| data/issues_seed.csv | Demonstration issue data |
+
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/projects | List projects |
+| POST | /api/projects | Create a project |
+| GET | /api/projects/{project_id} | Retrieve a project |
+| GET | /api/users | List users |
+| POST | /api/users | Create a user |
+| GET | /api/issues | List and filter issues |
+| POST | /api/issues | Create an issue |
+| GET | /api/issues/{issue_id} | Retrieve an issue |
+| PATCH | /api/issues/{issue_id} | Update an issue |
+| DELETE | /api/issues/{issue_id} | Delete an issue |
+| PATCH | /api/issues/{issue_id}/status | Change issue status |
+| GET | /api/issues/{issue_id}/comments | List comments |
+| POST | /api/issues/{issue_id}/comments | Add a comment |
+| GET | /api/stats | Retrieve dashboard statistics |
+
+### API Request and Response Examples
+
+#### Example 1 - Create an issue
+
+POST `/api/issues`
+
+Request body:
+
+```json
+{
+  "project_id": 1,
+  "reporter_id": 1,
+  "title": "Login button not working",
+  "description": "The login button does not respond when clicked.",
+  "category": "bug",
+  "priority": "high"
+}
+```
+
+Response: 201 Created (selected fields)
+
+```json
+{
+  "id": 61,
+  "title": "Login button not working",
+  "category": "bug",
+  "priority": "high",
+  "status": "open"
+}
+```
+
+#### Example 2 - Change issue status
+
+PATCH `/api/issues/61/status`
+
+Request body:
+
+```json
+{
+  "status": "in_progress",
+  "comment": "Started investigating the login button issue.",
+  "author_id": 1
+}
+```
+
+Response: 200 OK (selected fields)
+
+```json
+{
+  "id": 61,
+  "title": "Login button not working",
+  "status": "in_progress"
+}
+```
+
+#### Example 3 - Retrieve a missing issue
+
+GET `/api/issues/99999`
+
+Response: 404 Not Found
+
+```json
+{
+  "detail": "issue 99999 does not exist"
+}
+```
+
+### Manual API Testing
+
+I tested the following operations using Swagger UI.
+
+| Test | Expected | Actual | Result |
+|---|---|---|---|
+| List projects | 200 | 200 | Passed |
+| Retrieve statistics | 200 | 200 | Passed |
+| Create an issue | 201 | 201 | Passed |
+| Change issue status | 200 | 200 | Passed |
+| Retrieve comments | 200 | 200 | Passed |
+| Submit a short title | 422 | 422 | Passed |
+| Retrieve a missing issue | 404 | 404 | Passed |
+
+### Initial Dashboard Statistics
+
+Before creating additional test issues, the database
+returned the following statistics.
+
+| Metric | Count |
+|---|---:|
+| Total issues | 60 |
+| Active issues | 39 |
+| Open | 22 |
+| In progress | 17 |
+| Resolved | 13 |
+| Closed | 8 |
