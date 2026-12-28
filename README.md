@@ -418,3 +418,26 @@ I tested the application using a fresh clone and a separate virtual environment.
 - [System Architecture](docs/architecture.md)
 - [Entity Relationship Diagram](docs/erd.md)
 - [Product Backlog](docs/backlog.md)
+
+
+### Week 04 - Workflow Screenshots
+
+#### 1. Create an Issue
+Successfully created a new issue using the web form.
+
+![Create Issue](docs/screenshots/week4-create.png)
+
+#### 2. Edit an Issue
+Updated the issue title and priority successfully.
+
+![Edit Issue](docs/screenshots/week4-edit.png)
+
+#### 3. Filter Issues
+Filtered issues by search text, status and priority sorting.
+
+![Filter Issues](docs/screenshots/week4-filter.png)
+
+#### 4. Change Issue Status
+Changed an issue from Open to In progress during a separate test.
+
+![Change Status](docs/screenshots/week4-status.png)
