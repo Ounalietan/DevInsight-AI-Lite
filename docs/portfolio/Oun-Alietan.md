@@ -54,3 +54,126 @@ server processing time, excluding network latency.
 Reason:
 This clarification makes the performance requirement
 more precise, measurable and easier to test.
+
+
+---
+
+# Individual Portfolio - Week 03
+
+## Student Information
+
+- Name: Oun Alietan
+- GitHub Username: Ounalietan
+- Project: DevInsight AI Lite
+
+## 1. My Contribution
+
+I implemented the database and backend of DevInsight AI Lite
+as an individual project.
+
+I completed all four development slices:
+
+- Slice A: Database tables, relationships and demonstration data.
+- Slice B: Request and response schemas and validation.
+- Slice C: Business logic and database services.
+- Slice D: REST API endpoints and documentation.
+
+## 2. Merged Pull Requests
+
+- [Slice A - Database Tables](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/30)
+- [Slice B - API Schemas](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/32)
+- [Slice C - Services](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/34)
+- [Slice D - REST API](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/36)
+
+## 3. Files I Implemented
+
+| File | Responsibility |
+|---|---|
+| app/models.py | Database tables and relationships |
+| app/schemas.py | Input validation and response schemas |
+| app/services/issues.py | Business logic and database operations |
+| app/routers/issues.py | REST API endpoints |
+| app/main.py | Application initialization and error handling |
+
+## 4. Testing and Verification
+
+I tested the backend using Swagger UI and verified
+successful requests and error responses.
+
+I also cloned the repository into a separate directory
+and followed the README installation instructions.
+
+The fresh installation produced:
+
+- 4 users
+- 3 projects
+- 60 issues
+- 39 active issues
+- 14 API operations
+
+
+## 5. Code Review
+
+As an individual contributor, I performed a self-review
+of my backend implementation.
+
+I reviewed the API routers, application configuration,
+error handling and README documentation.
+
+I also verified successful API responses and validation errors.
+
+- [Self-review on Pull Request #36](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/36#pullrequestreview-6525275664)
+
+## 6. Show It Tasks
+
+### Task 1 - Open Issues per Project
+
+I used JOIN and GROUP BY to count open issues.
+
+| Project | Open Issues |
+|---|---:|
+| CARE | 8 |
+| LEARN | 7 |
+| SHOP | 7 |
+
+### Task 2 - Active Issues per User
+
+I used LEFT JOIN to include users with no active issues.
+
+| User | Active Issues |
+|---|---:|
+| Admin User | 3 |
+| Lina Haddad | 9 |
+| Omar Saleh | 9 |
+| Sara Nasser | 6 |
+
+### Task 3 - Transaction Rollback
+
+I tested a transaction on issue 2.
+
+- Original status: open
+- Updated status: closed
+- After ROLLBACK: open
+
+The rollback successfully restored the original status.
+
+### Task 4 - Project Issues Endpoint
+
+I implemented GET /api/projects/{project_id}/issues.
+
+Results using a fresh database:
+
+- Project 1 returned 20 issues with HTTP 200.
+- Project 99 returned HTTP 404.
+- OpenAPI reported 15 operations.
+- The routers remained independent of SQLAlchemy.
+
+### Task 5 - Prevent Editing Closed Issues
+
+I modified the update_issue service function.
+
+- Issue 13 (closed): HTTP 422.
+- Issue 2 (open): HTTP 200.
+- The closed issue remained unchanged.
+
+All five Show It tasks passed.
