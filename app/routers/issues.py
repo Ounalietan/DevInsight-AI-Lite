@@ -82,3 +82,10 @@ def add_comment(issue_id: int, data: CommentCreate, db: DbSession):
 @router.get("/stats", response_model=Stats, summary="Dashboard numbers")
 def get_stats(db: DbSession, project_id: int | None = None):
     return service.get_stats(db, project_id)
+@router.get(
+    "/projects/{project_id}/issues",
+    response_model=list[IssueRead],
+    summary="List issues for a project",
+)
+def list_project_issues(project_id: int, db: DbSession):
+    return service.list_project_issues(db, project_id)

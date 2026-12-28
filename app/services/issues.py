@@ -79,6 +79,8 @@ def create_issue(db: Session, data: IssueCreate) -> Issue:
     return issue
 def update_issue(db: Session, issue_id: int, data: IssueUpdate) -> Issue:
     issue = get_issue(db, issue_id)
+    if issue.status == "closed":
+        raise RuleViolationError("A closed issue cannot be edited")
     changes = data.model_dump(exclude_unset=True)
     _require_exists(db, User, changes.get("assignee_id"), "assignee")
     for field, value in changes.items():
@@ -147,3 +149,12 @@ def get_stats(db: Session, project_id: int | None = None) -> dict:
             {"key": key, "name": name, "issues": count} for key, name, count in per_project
         ],
     }
+
+def list_project_issues(db: Session, project_id: int) -> list[Issue]:
+    project = db.get(Project, project_id)
+
+    if project is None:
+        raise NotFoundError(f"project {project_id} does not exist")
+
+    statement = select(Issue).where(Issue.project_id == project_id)
+    return list(db.scalars(statement))
