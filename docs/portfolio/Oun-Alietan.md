@@ -177,3 +177,82 @@ I modified the update_issue service function.
 - The closed issue remained unchanged.
 
 All five Show It tasks passed.
+
+---
+
+# Individual Portfolio - Week 04
+
+## 1. Web Interface Development
+
+I developed the web interface for DevInsight AI Lite using
+FastAPI, Jinja2, Bootstrap and JavaScript.
+
+I worked individually on all four development slices.
+
+## 2. Contributions
+
+### Slice A - Application Frame
+
+- Configured Jinja2 templates and static files.
+- Implemented shared navigation and error handling.
+- [Merged Pull Request #39](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/39)
+
+### Slice B - Dashboard
+
+- Implemented live statistics and dynamic charts.
+- Added project filtering using the Fetch API.
+- [Merged Pull Request #41](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/41)
+
+### Slice C - Issue Pages
+
+- Implemented issue filtering, searching and pagination.
+- Added status transitions and comments.
+- [Merged Pull Request #43](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/43)
+
+### Slice D - Forms and Projects
+
+- Implemented issue creation, editing and deletion.
+- Added form validation and project management.
+- [Merged Pull Request #45](https://github.com/Ounalietan/DevInsight-AI-Lite/pull/45)
+
+## 3. Testing and Verification
+
+I tested the application using Google Chrome and DevTools.
+
+- Verified dashboard statistics and filtering.
+- Tested issue creation, editing and deletion.
+- Verified comment persistence after refreshing.
+- Tested client-side and server-side validation.
+- Verified duplicate project key rejection.
+- Tested the custom 404 error page.
+- Tested the dashboard at a width of 390 pixels.
+
+## 4. Clean Clone Test
+
+I created a fresh clone of the repository and installed
+the dependencies in a separate virtual environment.
+
+- 4 users, 3 projects and 60 issues were initialized.
+- All 14 template and static files were present.
+- All seven tested pages returned HTTP 200.
+- Successful issue creation returned HTTP 303.
+- The final issue count was 61.
+
+## 5. Usability Gap
+
+### Observation
+
+After creating an issue and changing its status, the
+original creation success message remained visible.
+
+### Suggested Improvement
+
+Remove the success message parameter from the URL after
+displaying it, so refreshing the page does not display
+an outdated notification.
+
+## 6. Mobile View
+
+Dashboard tested at a viewport width of 390 pixels.
+
+![Mobile Dashboard](../screenshots/week4-dashboard-mobile.png)
