@@ -48,3 +48,53 @@ the number of issues.
 - [Source Code](Week-01/src/)
 - [Sample Data](Week-01/sample-data/)
 - [Test Results](Week-01/docs/test_results.txt)
+
+## Week 02 - Software Engineering and System Design
+
+During this week, I documented the system requirements,
+designed the database and application architecture,
+and organized the project backlog.
+
+### Documentation
+
+- [Software Requirements Specification](docs/SRS.md)
+- [Product Backlog](docs/backlog.md)
+- [Entity Relationship Diagram](docs/erd.md)
+- [System Architecture and Use Cases](docs/architecture.md)
+- [Individual Portfolio](docs/portfolio/Oun-Alietan.md)
+
+### Project Management
+
+- [GitHub Project Board](https://github.com/users/Ounalietan/projects/1)
+- [Design Review](https://github.com/Ounalietan/DevInsight-AI-Lite/issues/5)
+
+### Running the HTTP Experiments
+
+Run the following commands from the project root
+using Python 3.13.15.
+
+#### HTTP and HTTPS Experiment
+
+```bash
+python experiments/raw_http.py www.python.org
+```
+
+#### Local HTTP Server
+
+```bash
+python experiments/tiny_server.py
+```
+
+Open a second PowerShell terminal and run:
+
+```powershell
+curl.exe -i http://127.0.0.1:8000/api/issues
+curl.exe -i http://127.0.0.1:8000/api/nothing
+```
+
+Expected responses:
+
+- 200 OK for the valid endpoint.
+- 404 Not Found for the invalid endpoint.
+
+Press Ctrl+C to stop the local server.
