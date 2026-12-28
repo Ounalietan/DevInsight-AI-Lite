@@ -87,18 +87,18 @@ in the [Entity Relationship Diagram](erd.md).
 
 ## 7. Requirements Mapping
 
-| Requirement ID | Planned Feature |
+| Planned Feature | Requirement ID |
 |---|---|
-| FR-1 | User registration and authentication |
-| FR-2 | Issue creation |
-| FR-3 | Issue editing and permissions |
-| FR-4 | Issue status management |
-| FR-5 | Issue listing and filtering |
-| FR-6 | Keyword search |
-| FR-7 | Comments management |
-| FR-8 | Administrative operations |
-| FR-9 | Statistics dashboard |
-| FR-10 | AI category prediction |
-| FR-11 | Similar issue detection |
-| FR-12 | Duplicate issue management |
-| FR-13 | REST API integration |
+| User registration and authentication | FR-1 |
+| Issue creation | FR-2 |
+| Issue editing and permissions | FR-3 |
+| Issue status management | FR-4 |
+| Issue listing and filtering | FR-5 |
+| Keyword search | FR-6 |
+| Comments management | FR-7 |
+| Administrative operations | FR-8 |
+| Statistics dashboard | FR-9 |
+| AI category prediction | FR-10 |
+| Similar issue detection | FR-11 |
+| Duplicate issue management | FR-12 |
+| REST API integration | FR-13 |
