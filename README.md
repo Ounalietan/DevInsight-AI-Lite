@@ -306,3 +306,21 @@ returned the following statistics.
 | In progress | 17 |
 | Resolved | 13 |
 | Closed | 8 |
+## Week 04 - Web Interface
+
+### Slice A - Application Frame
+
+- Configured Jinja2 templates.
+- Integrated Bootstrap and static files.
+- Added browser page routes.
+- Implemented HTML and JSON error handling.
+
+### Running the Web Application
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8001
+```
+
+- Web interface: http://127.0.0.1:8001/
+- API documentation: http://127.0.0.1:8001/docs
