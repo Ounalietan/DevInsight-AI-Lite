@@ -1,0 +1,7 @@
+# Tools used only on the developer's computer, to explore data and train the model.
+-r requirements.txt
+scikit-learn==1.9.1
+joblib==1.6.0
+pandas==3.0.6
+matplotlib==3.11.2
+ipykernel==7.4.0
